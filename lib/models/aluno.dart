@@ -12,7 +12,7 @@ class Aluno {
     required this.matricula,
     required this.disciplina,
 
-    dynamic notas,
+    required notas,
   });
 
   // ──── Cálculo da média ponderada ────────────────────
