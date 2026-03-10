@@ -31,4 +31,27 @@ class Aluno {
 
     return mediaF;
   }
+
+  bool get aprovado => mediaF >= 6.0;
+
+  String get situacao => aprovado ? "Aprovado" : "Reprovado";
+
+  // Mensagem personalizada conforme a média
+  String get mensagem {
+    if (mediaFinal >= 9.0) return 'Excelente desempenho! Continue assim!';
+    if (mediaFinal >= 7.5) return 'Muito bom! Você está no caminho certo.';
+    if (mediaFinal >= 6.0) return 'Aprovado! Mas há espaço para melhorar.';
+    if (mediaFinal >= 4.0)
+      return 'Não foi dessa vez. Estude mais para a próxima!';
+    return 'Resultado baixo. Procure o professor para orientação.';
+  }
+
+  Aluno comNotas({required List<double> notas}) {
+    return Aluno(
+      nome: nome,
+      matricula: matricula,
+      disciplina: disciplina,
+      notas: notas,
+    );
+  }
 }
