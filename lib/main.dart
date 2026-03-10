@@ -1,20 +1,35 @@
 import 'package:flutter/material.dart';
 
+import "globals.dart";
+
 void main() {
-  runApp(const MainApp());
+  runApp(const CalculadoraApp());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class CalculadoraApp extends StatelessWidget {
+  const CalculadoraApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
+    return MaterialApp(
+      title: appTitle,
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+        useMaterial3: true,
+        inputDecorationTheme: const InputDecorationTheme(
+          border: OutlineInputBorder(),
+          contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        )
       ),
+
+      // Rotas nomeadas - centralixa a navegação em um só lugar
+      initialRoute: "/",
+      routes: {
+        "/": (ctx) => const TelaDados(),
+        "/notas": (ctx) => const TelaNotas(),
+        "/resultado": (ctx) => const TelaResultado()
+      },
     );
   }
 }
